@@ -1,1 +1,1 @@
-**Welcome to the Hack the Back Wiki!** These pages are written for those wishing to contribute to the Hack the Back project.
+**Welcome to the Hack the Back Wiki!**
