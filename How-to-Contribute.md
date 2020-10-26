@@ -72,9 +72,9 @@ Learn more about [adding configurations here](https://www.jetbrains.com/help/ide
 
 Follow the steps in order in the root of the project for the initial set up.
 
-1. Set up virtual environment and install all dependencies
+1. Set up virtual environment and install all dependencies (including dev dependencies)
     ```bash
-    PIPENV_VENV_IN_PROJECT=1 pipenv install
+    PIPENV_VENV_IN_PROJECT=1 pipenv install --dev
     ```
 2. Enter the pipenv shell (enter virtual environment)
     ```bash
