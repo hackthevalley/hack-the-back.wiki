@@ -15,7 +15,7 @@ The following tools are **required**:
 
 -   [Git](https://git-scm.com/): For version control.
 -   [Python (Version 3.8)](https://www.python.org/downloads/release/python-386/): For running the code.
--   [Pipenv](https://pipenv-fork.readthedocs.io/en/latest/install.html): For easily managing virtual environments.
+-   [Poetry](https://python-poetry.org/): For dependency management and packaging.
 
 The following tools are **suggested**:
 
@@ -74,11 +74,12 @@ Follow the steps in order in the root of the project for the initial set up.
 
 1. Set up virtual environment and install all dependencies (including dev dependencies)
     ```bash
-    PIPENV_VENV_IN_PROJECT=1 pipenv install --dev
+    poetry config virtualenvs.in-project true
+    poetry install
     ```
-2. Enter the pipenv shell (enter virtual environment)
+2. Spawn a shell within a virtual environment
     ```bash
-    pipenv shell
+    poetry shell
     ```
 3. Generate a "SECRET_KEY" value
     ```bash
@@ -92,21 +93,11 @@ Follow the steps in order in the root of the project for the initial set up.
     ```bash
     exit()
     ```
-6. Create a `.env` (environment variables) file in the root directory with the content below. Then save!
-    ```
-    SECRET_KEY=<<<paste-here>>>
-    DEBUG=True
-    ```
-7. Restart the virtual environment such that the environment file is loaded into the virtual environment
-    ```bash
-    exit
-    pipenv shell
-    ```
 
 ### Run 'em
 
 Now, it's time to run the development server! :metal:
 
-To do so, run `python manage.py runserver` in a `pipenv shell` (where the environment file is loaded). Open up a browser and go to [http://127.0.0.1:8000/api/v1/graphql](http://127.0.0.1:8000/api/v1/graphql).
+To do so, run `SECRET_KEY=<<<paste-here>>> DEBUG=True python manage.py runserver`. Open up a browser and go to [http://127.0.0.1:8000/api/v1/graphql](http://127.0.0.1:8000/api/v1/graphql).
 
 You can find a list of other [Django administrative tasks here](https://docs.djangoproject.com/en/3.1/ref/django-admin/).
