@@ -40,10 +40,10 @@ The project uses [`Django-environ`](https://django-environ.readthedocs.io/en/lat
 
 #### JWT Settings
 
-- **`JWT_EXPIRATION_DELTA`** _(default: `60 * 5` or 5 minutes)_
+- **`JWT_EXPIRATION`** _(default: `60 * 5` or 5 minutes)_
   - **Description**: The number of seconds between the time a JWT is issued (for auth) and when it expires.
   - **Type**: `int`
-- **`JWT_REFRESH_EXPIRATION_DELTA`** _(default: `60 * 60 * 24 * 7` or 7 days)_
+- **`JWT_REFRESH_EXPIRATION`** _(default: `60 * 60 * 24 * 7` or 7 days)_
   - **Description**: The number of seconds between the time a JWT is first issued (for auth) and when a JWT can no longer be refreshed.
   - **Type**: `int`
 - **`JWT_AUTH_HEADER_PREFIX`** _(default: `JWT`)_
