@@ -37,6 +37,9 @@ The project uses [`Django-environ`](https://django-environ.readthedocs.io/en/lat
   - **Description** (from [Django docs](https://docs.djangoproject.com/en/3.2/ref/settings/#std:setting-STATIC_URL)): URL to use when referring to static files located in STATIC_ROOT.
   - **Type**: `str`
   - **Warning**: In order to use unsafe characters you have to encode with `urllib.parse.encode` before you set it into the environment.
+
+#### JWT Settings
+
 - **`JWT_EXPIRATION_DELTA`** _(default: `60 * 5` or 5 minutes)_
   - **Description**: The number of seconds between the time a JWT is issued (for auth) and when it expires.
   - **Type**: `int`
@@ -46,4 +49,33 @@ The project uses [`Django-environ`](https://django-environ.readthedocs.io/en/lat
 - **`JWT_AUTH_HEADER_PREFIX`** _(default: `JWT`)_
   - **Description**: Authorization header prefix.
   - **Type**: `str`
-- **TODO: Auth settings**
+
+#### Account Activation, Registration and Password Reset Settings
+- **`SEND_ACTIVATION_EMAIL`** _(default: `True`)_
+  - **Description**: If turned on, a user will be required to click the activation link sent in email after creating an account or updating their email.
+  - **Type**: `bool`
+- **`ACTIVATION_URL`** _(default: `activate?uid={uid}&token={token}`)_
+  - **Description**: The URL to your frontend activation page. It should contain `{uid}` and `{token}` placeholders. You should pass `uid` and `token` to the activation REST endpoint or mutation.
+  - **Type**: `str`
+  - **Warning**: In order to use unsafe characters you have to encode with `urllib.parse.encode` before you set it into the environment.
+- **`SEND_CONFIRMATION_EMAIL`** _(default: `True`)_
+  - **Description**: If turned on, the register or activation REST endpoint or mutation will send a confirmation email to the user.
+  - **Type**: `bool`
+- **`PASSWORD_RESET_CONFIRM_URL`** _(default: `reset_password?uid={uid}&token={token}`)_
+  - **Description**: URL to your frontend password reset page. It should contain `{uid}` and `{token}` placeholders. You should pass `uid` and `token` to reset the password confirmation REST endpoint or mutation.
+  - **Type**: `str`
+  - **Warning**: In order to use unsafe characters you have to encode with `urllib.parse.encode` before you set it into the environment.
+- **`PASSWORD_CHANGED_EMAIL_CONFIRMATION`** _(default: `True`)_
+  - **Description**: If turned on, change password REST endpoints or mutations will send a confirmation email to the user.
+  - **Type**: `bool`
+
+#### Social Auth Settings
+
+This project uses [`python-social-auth`](https://python-social-auth.readthedocs.io/en/latest/index.html) to easily set up social authentication and authorization mechanisms. This project only supports a limited amount of social networks such as Facebook, Github, Google, LinkedIn, and Twitter. _If you want to add more common social networks, feel free to create an [issue](https://github.com/hackthevalley/hack-the-back/issues/new/choose) or [pull request](https://github.com/hackthevalley/hack-the-back/compare)._
+
+**`SOCIAL_AUTH_BACKENDS`** _(default: `[]`)_
+  - **Description**: The list of social auth backends to use in the app.
+  - **Type**: `list (FOO=a,b,c)`
+  - **Possible list values**: `social_core.backends.facebook.FacebookOAuth2`, `social_core.backends.github.GithubOAuth2`, `social_core.backends.google.GoogleOAuth2`, `social_core.backends.linkedin.LinkedinOAuth2`, `social_core.backends.twitter.TwitterOAuth`
+
+**For the social auth backends that you've chosen to use, please set the corresponding environment variables of keys and secrets into the application. You can find the name of the environment variables in the [`python-social-auth` documentation](https://python-social-auth.readthedocs.io/en/latest/backends/index.html).**
