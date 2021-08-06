@@ -37,6 +37,10 @@ The project uses [`Django-environ`](https://django-environ.readthedocs.io/en/lat
   - **Description** (from [Django docs](https://docs.djangoproject.com/en/3.2/ref/settings/#std:setting-STATIC_URL)): URL to use when referring to static files located in STATIC_ROOT.
   - **Type**: `str`
   - **Warning**: In order to use unsafe characters you have to encode with `urllib.parse.encode` before you set it into the environment.
+- **`ADMINS`** _(default: `[]`)_
+  - **Description** (from [Django docs](https://docs.djangoproject.com/en/3.2/ref/settings/#admins)): A list of all the people who get code error notifications.
+  - **Type**: `str`
+  - **Example**: `ADMINS=Full Name <email-with-name@example.com>,anotheremailwithoutname@example.com`
 
 #### JWT Settings
 
