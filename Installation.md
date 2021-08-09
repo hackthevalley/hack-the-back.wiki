@@ -37,6 +37,9 @@ The project uses [`Django-environ`](https://django-environ.readthedocs.io/en/lat
   - **Description** (from [Django docs](https://docs.djangoproject.com/en/3.2/ref/settings/#std:setting-STATIC_URL)): URL to use when referring to static files located in STATIC_ROOT.
   - **Type**: `str`
   - **Warning**: In order to use unsafe characters you have to encode with `urllib.parse.encode` before you set it into the environment.
+- **`MEDIA_MAX_FILE_SIZE`** _(default: `52428800`)_
+  - **Description**: The maximum file size that can be uploaded by any user. The default is 50MB.
+  - **Type**: `int`
 - **`MEDIA_URL`** _(default: `/media/`)_
   - **Description** (from [Django docs](https://docs.djangoproject.com/en/3.2/ref/settings/#media-url)): URL that handles the media served from MEDIA_ROOT, used for managing stored files.
   - **Type**: `str`
