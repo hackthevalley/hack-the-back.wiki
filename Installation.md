@@ -45,6 +45,10 @@ The project uses [`Django-environ`](https://django-environ.readthedocs.io/en/lat
   - **Description** (from [Django docs](https://docs.djangoproject.com/en/3.2/ref/settings/#admins)): A list of all the people who get code error notifications.
   - **Type**: `str`
   - **Example**: `ADMINS=Full Name <email-with-name@example.com>,anotheremailwithoutname@example.com`
+- **`CORS_ALLOWED_ORIGINS`** _(default: `["http://localhost:8000", "http://localhost:3000", "http://localhost:4200"]`)_
+  - **Description** (from [django-cors-headers `README.md`](https://github.com/adamchainz/django-cors-headers#cors_allowed_origins)): A list of origins that are authorized to make cross-site HTTP requests.
+  - **Type**: `list (FOO=a,b,c)`
+  - **Warning**: In order to use unsafe characters you have to encode with `urllib.parse.encode` before you set it into the environment.
 
 #### JWT Settings
 
