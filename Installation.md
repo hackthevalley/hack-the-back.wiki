@@ -52,6 +52,15 @@ The project uses [`Django-environ`](https://django-environ.readthedocs.io/en/lat
   - **Description** (from [django-cors-headers `README.md`](https://github.com/adamchainz/django-cors-headers#cors_allowed_origins)): A list of origins that are authorized to make cross-site HTTP requests.
   - **Type**: `list (FOO=a,b,c)`
   - **Warning**: In order to use unsafe characters you have to encode with `urllib.parse.encode` before you set it into the environment.
+- **`MJML_API_URL`** _(default: `https://api.mjml.io/v1/render`)_
+  - **Description**: The API URL to render MJML into HTML.
+  - **Type**: `str`
+- **`MJML_APPLICATION_ID`**
+  - **Description**: The application id to access the MJML API. It can be obtained by signing up for the [MJML REST API](https://mjml.io/api).
+  - **Type**: `str`
+- **`MJML_SECRET_KEY`**
+  - **Description**: The secret key to access the MJML API. It can be obtained by signing up for the [MJML REST API](https://mjml.io/api).
+  - **Type**: `str`
 
 #### JWT Settings
 
